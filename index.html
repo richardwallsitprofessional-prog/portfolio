@@ -1,184 +1,349 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Richard Walls III · Artist, Educator, Technologist</title>
-<meta name="description" content="Portfolio of Richard Walls III: painter, muralist and animator, 10+ year educator, tradesman, and data center technologist in training.">
-<meta property="og:title" content="Richard Walls III">
-<meta property="og:description" content="Artist. Educator. Technologist.">
-<meta property="og:image" content="img/41.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Richard Walls III</title>
+<meta property="og:title" content="Richard Walls III | Portfolio">
+<meta property="og:description" content="Data Center Technician, Artist & Educator Portfolio.">
+<meta property="og:image" content="https://richard-walls-iii.vercel.app/img/og-card.jpg">
+<meta property="og:type" content="website">
+<meta name="description" content="Richard Walls III: artist, animator, educator and data center technologist in Atlanta, Georgia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, professional; a developer portfolio at night
+   IDEA: the reference layout: floating pill nav, glowing photo frame, neon-edged cards
+   PICTURE: Richard's cut-out photo inside a blue-to-violet glowing ring
+   COLOUR and TYPE: navy #020617, blue #3b82f6 to violet #a855f7 to pink #ec4899 gradient; Poppins
+   LAYOUT: hero, experience, skills, projects, certificates, contact, footer */
+:root{color-scheme:dark;--bg:#020617;--card:#0b1124;--card2:#101a33;--ink:#e8ecf8;--mute:#9aa6c4;--b:#3b82f6;--v:#a855f7;--p:#ec4899;--grad:linear-gradient(90deg,var(--b),var(--v),var(--p))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 15% 10%,#1e3a8a33,transparent 70%),radial-gradient(800px 500px at 90% 40%,#7c3aed22,transparent 70%)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative}
+/* nav */
+nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;max-width:1180px;padding:0 20px}
+.navin{display:flex;align-items:center;gap:18px;background:#050a1cdd;backdrop-filter:blur(10px);border:1px solid #1e293b;border-radius:999px;padding:10px 12px 10px 26px;box-shadow:0 8px 30px #0008}
+.brand{font-weight:700;font-size:18px;white-space:nowrap;text-decoration:none}
+.links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:#dbe2f5}
+.links a:hover,.links a:focus-visible{background:#1e293b;outline:none}
+.gh{background:var(--grad);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 20px;border-radius:999px;white-space:nowrap}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #334155;color:#fff;border-radius:12px;width:44px;height:44px;font-size:20px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px;min-height:calc(100vh - 90px);padding:40px 0 60px}
+.halo{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:4/5}
+.ring{position:absolute;inset:6% 2% 0;border-radius:46% 54% 48% 52%/52% 46% 54% 48%;padding:5px;background:conic-gradient(from 200deg,var(--b),var(--v),var(--p),var(--b));box-shadow:0 0 40px #6d28d988,0 0 90px #3b82f644;animation:morph 9s ease-in-out infinite}
+.ring::after{content:"";position:absolute;inset:5px;border-radius:inherit;background:radial-gradient(circle at 50% 35%,#1e2a55,#050a1c 75%)}
+.halo img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:104%;z-index:2;filter:drop-shadow(0 10px 30px #000c)}
+.halo .mask{position:absolute;inset:-20% 0 0;z-index:2;overflow:hidden;border-radius:0 0 46% 54%/0 0 54% 48%}
+@keyframes morph{50%{border-radius:54% 46% 52% 48%/46% 54% 46% 54%}}
+.intro{text-align:center}
+.hi{font-size:26px;color:#cbd5f0;margin:0}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:6px 0 10px;font-weight:800}
+.role{font-size:clamp(20px,2.6vw,28px);font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:1.4em;margin:0}
+.lede{color:var(--mute);max-width:520px;margin:14px auto 0}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:26px 0 20px}
+.ob{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 24px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;background:var(--bg);border:0;color:#fff;cursor:pointer;font-family:inherit}
+.ob::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.ob:hover{background:#111a35}
+.ob:focus-visible,.gh:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.socials{display:flex;gap:22px;justify-content:center}
+.socials a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.socials a:hover{background:#111a35}
+.socials svg{width:28px;height:28px;fill:#e8ecf8}
+/* sections */
+section{padding:70px 0}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;text-align:center;margin:0 0 40px;font-weight:800;text-wrap:balance}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #1e293b;border-radius:24px;padding:28px;box-shadow:0 0 0 1px #3b82f611,0 10px 40px #3b82f61a,0 0 60px #7c3aed14;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #a855f744,0 14px 50px #7c3aed33}
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.exp .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1e293b;margin-bottom:12px}
+.exp .ico svg{width:24px;height:24px;fill:none;stroke:#c4b5fd;stroke-width:2}
+.exp h3,.proj h3,.cert h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.exp h3{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.exp .meta{font-size:13px;color:#c4b5fd;margin:0 0 8px}
+.exp p{margin:0;color:var(--mute);font-size:15px}
+.photo-card{grid-column:1/-1;justify-self:center;display:flex;gap:28px;align-items:center;max-width:720px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.photo-card img{width:150px;flex:none;filter:drop-shadow(0 8px 20px #000a)}
+.photo-card blockquote{margin:0;font-size:20px;line-height:1.45;font-weight:600}
+.photo-card cite{display:block;margin-top:12px;font-style:normal;color:var(--mute);font-size:14px;font-weight:500}
+.skills{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px}
+.skills h3{margin:0 0 18px;font-size:20px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chip{display:flex;align-items:center;gap:12px;background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:12px 16px;font-size:14px}
+.chip svg{width:22px;height:22px;flex:none;fill:none;stroke:#c4b5fd;stroke-width:1.8}
+.learn .chip{background:#1a1840;border-color:#312e81}
+.list{display:grid;gap:12px}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cert .thumb{aspect-ratio:16/8}
+.proj{display:flex;flex-direction:column;text-align:center}
+.thumb{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0f172a;margin-bottom:18px;border:1px solid #1e293b}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.pixel img{image-rendering:pixelated}
+.tool{display:grid;place-items:center;height:100%;background:radial-gradient(circle at 30% 20%,#3b82f633,transparent 60%),radial-gradient(circle at 80% 90%,#a855f733,transparent 60%),#0b1124}
+.tool svg{width:84px;height:84px;fill:none;stroke:url(#g1);stroke-width:1.6}
+.tag{font-size:12px;color:#c4b5fd;margin:0 0 6px}
+.proj p.d{color:var(--mute);font-size:15px;margin:0 0 18px;flex:1}
+.pbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-16px 0 30px}
+.filters button{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #334155;background:#0b1124;color:#dbe2f5;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.cert{text-align:center}
+.cert .thumb{display:grid;place-items:center;background:linear-gradient(135deg,#f8f4ea,#ece3cf)}
+.seal{text-align:center;color:#3b2a5a;padding:16px}
+.seal b{display:block;font-size:18px;line-height:1.25}
+.seal span{font-size:12px;letter-spacing:.02em;color:#6b5a8a}
+.seal i{display:block;width:46px;height:46px;margin:10px auto 0;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px #fff,0 0 0 6px #a855f7}
+.cert p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.contact{max-width:620px;margin:0 auto;text-align:center}
+.contact p{color:var(--mute)}
+form{display:grid;gap:14px;margin:22px 0}
+.field{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:0 14px}
+.field svg{width:18px;height:18px;fill:#94a3b8;flex:none}
+input,textarea{font:inherit;font-size:16px;color:#fff;background:transparent;border:0;outline:none;width:100%;padding:13px 0}
+textarea{min-height:110px;resize:vertical}
+.field:focus-within{border-color:var(--v);box-shadow:0 0 0 3px #a855f733}
+.note{font-size:14px;min-height:1.4em;margin:0}
+.direct{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.direct a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px}
+.direct svg{width:18px;height:18px;fill:#e8ecf8}
+footer{background:#000;margin-top:60px;padding:34px 20px;text-align:center;font-size:14px}
+footer .fl{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+footer a{text-decoration:none;color:#dbe2f5}
+footer small{color:#94a3b8}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.links,.gh{display:none}.burger{display:block}.navin.open{flex-wrap:wrap;border-radius:24px}.navin.open .links{display:flex;flex-direction:column;width:100%;order:3}.navin.open .gh{display:inline-block;order:4;margin-bottom:6px}
+ .hero{grid-template-columns:1fr;min-height:auto;padding-top:30px}.halo{width:min(320px,78vw)}}
+@media (max-width:900px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.exp,.skills,.proj-grid,.cert-grid{grid-template-columns:1fr}.photo-card{flex-direction:column;text-align:center}.chips{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.chips{grid-template-columns:1fr}.card{padding:22px}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>
 
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="mark" href="#top" aria-label="Richard Walls III, back to top">RW<span>III</span></a>
-    <nav aria-label="Sections">
-      <a href="#worlds">About</a>
-      <a href="#art">Art</a>
-      <a href="#motion">Animation</a>
-      <a href="#code">Code</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<nav aria-label="Main">
+  <div class="navin" id="navin">
+    <a class="brand" href="#top">Richard Walls III</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    </div>
+    <a class="gh" href="https://github.com/richardwallsitprofessional-prog" target="_blank" rel="noopener">Visit GitHub</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
-</header>
+</nav>
 
-<main id="main">
-
-  <!-- HERO: name, then the Night Path painting grows from a framed card to full bleed as you scroll -->
-  <section class="hero" id="top">
-    <div class="hero-pin">
-      <div class="hero-copy">
-        <h1 class="hero-name" aria-label="Richard Walls III">
-          <span class="ln"><span>Richard</span></span>
-          <span class="ln"><span>Walls III</span></span>
-        </h1>
-        <p class="hero-roles">
-          <span>Artist.</span> <span>Educator.</span> <span>Technologist.</span>
-        </p>
+<main id="top" class="wrap">
+  <section class="hero" id="about">
+    <div class="halo">
+      <div class="ring"></div>
+      <img src="img/richard-hero.png" alt="Richard Walls III smiling in a dark blazer and green plaid shirt">
+    </div>
+    <div class="intro">
+      <p class="hi">Hi, I'm</p>
+      <h1>Richard Walls III</h1>
+      <p class="role" id="role" aria-live="polite">Data Center Technician</p>
+      <p class="lede">Digitally-literate tech professional with 10+ years teaching Computer Graphics, STEM, Robotics, Coding and Animation, now building hands-on skills in data center operations, networking and IT support. Atlanta, Georgia.</p>
+      <div class="btns">
+        <a class="ob" id="cvBtn" href="#contact">Download CV</a>
+        <a class="ob" href="#contact">Contact</a>
       </div>
-      <figure class="hero-frame" aria-hidden="true">
-        <img src="img/41.jpg" alt="">
-      </figure>
-      <p class="hero-cap">Savanna Sunset, acrylic on canvas</p>
-      <div class="scroll-cue" aria-hidden="true"><i></i></div>
+      <div class="socials" id="socials"></div>
     </div>
   </section>
 
-  <!-- STATEMENT: his own line, revealed word by word -->
-  <section class="statement" aria-label="Philosophy">
-    <div class="statement-pin">
-      <p class="reveal" id="reveal">I see technology not as a collection of tools, but as an evolving system of optimization and innovation.</p>
+  <section id="experience" class="reveal">
+    <h2>Experience</h2>
+    <div class="exp" id="exp"></div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2>Skills &amp; Growth</h2>
+    <div class="skills">
+      <div class="card"><h3>Core Skills</h3><div class="chips" id="core"></div></div>
+      <div class="card learn"><h3>Currently Learning</h3><div class="list" id="learn"></div></div>
     </div>
   </section>
 
-  <!-- FOUR WORLDS -->
-  <section class="worlds" id="worlds">
-    <div class="wrap">
-      <h2 class="h-xl">Four disciplines.<br>One way of working.</h2>
-      <p class="lede">The studio taught me patience. The classroom taught me to explain. The job site taught me safety. The data center is teaching me how it all connects.</p>
-
-      <div class="world-grid">
-        <article class="world w-art">
-          <h3>Art &amp; Animation</h3>
-          <p class="big">BFA, Computer Animation<br>MA, Design &amp; Technology</p>
-          <p>Portraits in graphite, pastel and paint. Murals that take over school hallways. Characters drawn, sculpted, modeled in 3D and set in motion.</p>
-        </article>
-        <article class="world w-class">
-          <h3>Classroom</h3>
-          <p class="big"><span class="num" data-count="10">10</span>+ years</p>
-          <p>Teaching Computer Graphics, STEM, Robotics, Coding, and Animation. I call them scholars, because that is what they are.</p>
-        </article>
-        <article class="world w-site">
-          <h3>Job Site</h3>
-          <p class="big">Insulation, Concrete, Carpentry</p>
-          <p>Scaffolding, fall protection, lockout/tagout and OSHA practice. Safety first, measure twice, leave it cleaner than you found it.</p>
-        </article>
-        <article class="world w-tech">
-          <h3>Data Center &amp; AI</h3>
-          <p class="big">Per Scholas<br>Data Center Training</p>
-          <p>CompTIA A+ and Cisco coursework, networking and IT support, plus Claude 101: moving from basic prompting to orchestrated, agentic workflows.</p>
-        </article>
-      </div>
-    </div>
+  <section id="projects" class="reveal">
+    <h2>Recent Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    <div class="proj-grid" id="proj"></div>
   </section>
 
-  <!-- ART: pinned horizontal gallery -->
-  <section class="hgallery" id="art" aria-label="Selected artwork">
-    <div class="hg-pin">
-      <div class="hg-head wrap">
-        <h2 class="h-xl light">Selected work.</h2>
-        <p class="hg-count"><span id="hgIdx">01</span> / <span id="hgTotal">10</span></p>
-      </div>
-      <div class="hg-track" id="hgTrack"></div>
-      <div class="hg-bar"><i id="hgBar"></i></div>
-    </div>
+  <section id="certificates" class="reveal">
+    <h2>Certificates &amp; Education</h2>
+    <div class="cert-grid" id="certs"></div>
   </section>
 
-  <!-- ARCHIVE -->
-  <section class="archive" id="archive">
-    <div class="wrap">
-      <div class="arch-head">
-        <h2 class="h-lg">The full archive.</h2>
-        <div class="filters" id="filters" role="toolbar" aria-label="Filter artwork by discipline"></div>
-      </div>
-      <div class="masonry" id="grid"></div>
-    </div>
-  </section>
-
-  <!-- ANIMATION -->
-  <section class="motion" id="motion">
-    <div class="wrap">
-      <h2 class="h-xl light">In motion.</h2>
-      <p class="lede light">Reels and short films, hosted on Vimeo.</p>
-      <div class="reel">
-        <a class="reel-hero" href="https://vimeo.com/422228236" target="_blank" rel="noopener">
-          <img src="img/34.jpg" alt="Night Path, a moonlit forest path between dark tree trunks">
-          <span class="reel-shade"></span>
-          <span class="reel-txt">
-            <span class="reel-k">Featured</span>
-            <span class="reel-t">Demo Reel</span>
-            <span class="play"><i aria-hidden="true"></i>Watch on Vimeo</span>
-          </span>
-        </a>
-        <ol class="reel-list">
-          <li><a href="https://vimeo.com/45731344" target="_blank" rel="noopener"><b>Bruce Lee Animation</b><span>Character animation</span></a></li>
-          <li><a href="https://vimeo.com/39175610" target="_blank" rel="noopener"><b>Typography Animation</b><span>Motion type</span></a></li>
-          <li><a href="https://vimeo.com/33570395" target="_blank" rel="noopener"><b>Cool Juice: The Road Lion Hunter</b><span>Short film</span></a></li>
-          <li><a href="https://vimeo.com/33367651" target="_blank" rel="noopener"><b>Cool Juice</b><span>Short film</span></a></li>
-          <li><a href="https://vimeo.com/45738611" target="_blank" rel="noopener"><b>Gallery Presentation, NC State</b><span>Showcase</span></a></li>
-          <li><a href="https://vimeo.com/richardwalls" target="_blank" rel="noopener"><b>Everything on Vimeo</b><span>vimeo.com/richardwalls</span></a></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- CODE -->
-  <section class="code" id="code">
-    <div class="wrap">
-      <h2 class="h-xl">Built to be used.</h2>
-      <p class="lede">Small, working tools that come straight out of the data center, the classroom, the job site and the studio. Each one runs in the browser and is open source on GitHub.</p>
-      <div class="proj-list" id="projects"></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="motto"><span>Showing up.</span> <span>Leveling up.</span> <span>Contributing long&#8209;term.</span></p>
-      <div class="contact-row" id="contactLinks"></div>
+  <section id="contact" class="reveal">
+    <div class="card contact">
+      <h2 style="margin-bottom:10px">Let’s Connect</h2>
+      <p>Have a project, an opportunity, or just want to say hi? I’d love to hear from you.</p>
+      <form id="form" novalidate>
+        <label class="field"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5Z"/></svg><input id="fname" name="name" placeholder="Your name" autocomplete="name"></label>
+        <label class="field"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg><input id="femail" name="email" type="email" placeholder="your@email.com" autocomplete="email" required></label>
+        <label class="field" style="align-items:flex-start"><textarea id="fmsg" name="message" placeholder="Your message" required></textarea></label>
+        <button class="ob" type="submit" style="justify-self:center">Send Message →</button>
+        <p class="note" id="note" role="status"></p>
+      </form>
+      <p style="margin:0 0 8px">Or reach me directly</p>
+      <div class="direct" id="direct"></div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span>© <span id="yr"></span> Richard Walls III</span>
-    <span>Atlanta, Georgia</span>
-  </div>
+<footer>
+  <div class="fl"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <small>© <span id="yr"></span> All Rights Reserved | Richard Walls III · Atlanta, Georgia</small>
 </footer>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Artwork viewer">
-  <button class="lb-close" id="lbClose" type="button">Close</button>
-  <img id="lbImg" alt="">
-  <div class="lb-meta">
-    <div><b id="lbTitle"></b><span id="lbMeta"></span></div>
-    <div class="lb-btns">
-      <button type="button" id="lbPrev" aria-label="Previous piece">Previous</button>
-      <button type="button" id="lbNext" aria-label="Next piece">Next</button>
-    </div>
-  </div>
-</div>
+<script>
+{
+/* ---- Edit these to finish your contact details ---- */
+const CONFIG = {
+  email: "richardwalls.itprofessional@gmail.com",
+  linkedin: "https://www.linkedin.com/in/richard-walls-iii-2014643b5/",
+  cv: "Richard_Walls_III_Resume.pdf",
+  github: "https://github.com/richardwallsitprofessional-prog",
+  vimeo: "https://vimeo.com/richardwalls"
+};
 
-<script src="data.js"></script>
-<script src="main.js"></script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {
+  mail:'<svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>',
+  github:'<svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9h3Zm-1.5-11.4a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v5h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7Z"/></svg>',
+  vimeo:'<svg viewBox="0 0 24 24"><path d="M22 7.4c-.1 1.9-1.4 4.6-4 7.9-2.7 3.5-5 5.3-6.9 5.3-1.2 0-2.1-1.1-2.9-3.2L6.6 11.6C6 9.5 5.4 8.4 4.7 8.4c-.1 0-.7.3-1.5.9L2.3 8.2l2.8-2.5C6.4 4.6 7.3 4 8 4c1.5-.1 2.4.9 2.8 3.1.4 2.4.7 3.9.8 4.5.4 1.9.9 2.9 1.4 2.9.4 0 1-.6 1.8-1.9.8-1.3 1.3-2.2 1.3-2.9.1-1.1-.3-1.6-1.3-1.6-.5 0-.9.1-1.4.3 1-3.1 2.8-4.6 5.4-4.5 1.9.1 2.9 1.3 2.8 3.6Z"/></svg>'
+};
+const SV = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+const I = {
+  code: SV('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'),
+  server: SV('<rect x="4" y="3" width="16" height="6" rx="1.5"/><rect x="4" y="11" width="16" height="6" rx="1.5"/><path d="M8 6h.01M8 14h.01M10 21h4"/>'),
+  school: SV('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'),
+  hammer: SV('<path d="m14 6 4-3 3 3-3 4M14 6l-9 9a2 2 0 0 0 3 3l9-9"/>'),
+  brush: SV('<path d="M18 3 9 12l3 3 9-9a2 2 0 0 0-3-3Z"/><path d="M8 13c-3 0-4 2-4 4s-1 3-2 3c4 1 8 0 8-4"/>'),
+  film: SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/>'),
+  net: SV('<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 5 16.5M12 11.5l7 5"/>'),
+  wrench: SV('<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 1-2-2Z"/>'),
+  shield: SV('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+  spark: SV('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+  cube: SV('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>'),
+  chip: SV('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'),
+  pen: SV('<path d="M4 20h4l11-11-4-4L4 16z"/>'),
+  book: SV('<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/>'),
+  robot: SV('<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>'),
+  grid: SV('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'),
+  play: SV('<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>')
+};
+
+const EXP = [
+  {i:'server', t:'Data Center Technical Training', m:'Per Scholas · Atlanta, GA · 2026', d:'Completed the 15-week Data Center Technical Training Program: hardware, networking, IT support and data center operations, with CompTIA A+ preparation and Cisco coursework.'},
+  {i:'wrench', t:'Ride-Share Driver', m:'Uber · Jun 2021 – Sep 2026', d:'Managed a self-directed schedule with a 4.8+ star rating, delivering customer-first service to 50+ clients weekly and resolving issues in real time.'},
+  {i:'film', t:'Animation & Coding Teacher', m:'Utopian Academy for the Arts · Aug 2023 – Nov 2024', d:'Taught animation and coding, and designed digital graphics and visual assets for school-wide campaigns with Canva, Adobe and Google Slides.'},
+  {i:'robot', t:'Robotics & Graphic Design Teacher', m:'Klein ISD · Aug 2019 – May 2020', d:'Led the Robotics team on the PLTW platform, took scholars to robotics tournaments, tracked hundreds of assets, and reduced the digital literacy gap by 85%.'},
+  {i:'school', t:'STEM Technology Educator', m:'East Baton Rouge Parish School System · Jan 2017 – Jul 2019', d:'Directed branding and design for STEM department campaigns and led a team of scholars on a STEM and Solar Power campaign.'},
+  {i:'book', t:'Adjunct College Professor', m:'Southern University and A&M College · Aug 2014 – May 2019', d:'Taught Art History and curated fine art shows so students could discover the value and uniqueness of the Arts.'},
+  {i:'chip', t:'Graduate Student IT Technician', m:'North Carolina State University · Aug 2010 – May 2011', d:'Provided user support, configured technology labs and software such as Autodesk Maya, completed helpdesk tickets, and managed equipment rentals.'},
+  {i:'code', t:'Student IT Technician', m:'Savannah College of Art and Design · Aug 2007 – May 2009', d:'Supported users, set up computer labs with the right equipment and software, completed helpdesk tickets, and installed Windows on workstations.'},
+  {i:'hammer', t:'Insulations Specialist I', m:'Iberville Insulations at Valero Energy · Aug 2002 – Mar 2005', d:'Installed insulation on high-temperature industrial piping, working at height with scaffolding and fall protection under strict OSHA protocols.'},
+  {i:'brush', t:'Artist & Animator', m:'BFA Computer Animation · MA Design & Technology', d:'Portraits, murals and characters drawn, sculpted, modeled in 3D and set in motion. Creator of the Bad Luck Joe characters.'}
+];
+const CORE = [['chip','Hardware & Peripherals'],['grid','Windows 10 & 11'],['server','VMware & Hyper-V'],['code','Linux & macOS'],['book','Microsoft 365 & Google Apps'],['net','Networking'],['film','Computer Animation'],['cube','3D Modeling (Maya)'],['pen','Adobe & Canva Design'],['play','Motion Graphics'],['shield','OSHA & NFPA 70E Safety'],['school','Teaching & Leadership']];
+const LEARN = [['chip','CompTIA A+'],['net','Cisco Networking'],['server','Data Center Operations'],['spark','AI Agentic Workflows with Claude'],['cube','Three.js & 3D on the Web']];
+
+const GH = 'https://github.com/richardwallsitprofessional-prog/';
+const PROJ = [
+  {cat:'Games', tag:'Game · HTML5 Canvas', t:'Bad Luck Joe', img:'img/badluckjoe.jpg', pixel:true, d:'A retro side-scrolling platformer starring my own characters: Joe, Gorgas, Bogg, Frye and Frosto. Two worlds, a Gorgas boss fight, and touch controls for phones.', repo:GH+'portfolio/tree/main/bad-luck-joe', live:'bad-luck-joe/'},
+  {cat:'Animation', tag:'Motion Graphics · HyperFrames', t:'Per Scholas Explainer', img:'img/explainer.jpg', d:'A 54-second explainer about Per Scholas training diverse learners for five tech careers, opening on a neon Atlanta skyline.'},
+  {cat:'Animation', tag:'3D Animation · Three.js', t:'Georgia Power Spec Ad', img:'img/gapower.jpg', d:'A 30-second 3D animated spec commercial: a utility truck drives from countryside to city, restores a neighborhood’s power, and shares energy-saving tips.'},
+  {cat:'Animation', tag:'Kinetic Typography', t:'Per Scholas Thank You', img:'img/thanks.jpg', d:'A 24-second gratitude piece in Per Scholas colors with an original upbeat soundtrack.'},
+  {cat:'Art', tag:'Character Design · Comics', t:'Bad Luck Joe Design Book', img:'img/comic.jpg', d:'Fourteen pages of character sheets, boss attacks and story cutscenes, fully colored in a cel-shaded style.'},
+  {cat:'Tools', tag:'Data Center Tool', t:'Rack Planner', icon:'server', d:'A browser tool for planning server rack layouts.', repo:GH+'rack-planner'},
+  {cat:'Tools', tag:'Networking Tool', t:'Subnet Lab', icon:'net', d:'A practice lab for working through subnetting.', repo:GH+'subnet-lab'},
+  {cat:'Tools', tag:'Study Tool', t:'A+ Deck', icon:'book', d:'A study deck for CompTIA A+ exam prep.', repo:GH+'aplus-deck'},
+  {cat:'Tools', tag:'Job-Site Tool', t:'Safety Brief', icon:'shield', d:'A quick job-site safety briefing tool.', repo:GH+'safety-brief'},
+  {cat:'Tools', tag:'Classroom Tool', t:'Robot Path', icon:'robot', d:'A robotics path-planning activity for the classroom.', repo:GH+'robot-path'},
+  {cat:'Tools', tag:'Animation Tool', t:'Flipbook', icon:'grid', d:'A browser flipbook for frame-by-frame animation.', repo:GH+'flipbook'}
+];
+const CERTS = [
+  {t:'Data Center Technical Training', o:'Per Scholas · Atlanta, GA', s:'2026 · Completed'},
+  {t:'CompTIA A+', o:'CompTIA', s:'In progress'},
+  {t:'NFPA 70E 2024 General Industry', o:'Training in the Workplace', s:'Aug 2026'},
+  {t:'OSHA 30-Hour Construction', o:'OSHA Outreach Training Program', s:'Aug 2026'},
+  {t:'OSHA 10-Hour General Industry', o:'OSHA Outreach Training Program', s:'Apr 2026'},
+  {t:'First Aid, CPR & AED', o:'First Aid Basic Plus for Adults', s:'May 2026'},
+  {t:'Cisco Computer Hardware Basics', o:'Cisco Networking Academy', s:'Mar 2026'},
+  {t:'Cisco Operating Systems Basics', o:'Cisco Networking Academy', s:'Mar 2026'},
+  {t:'AI and Career Empowerment', o:'Certificate', s:'Nov 2025'},
+  {t:'Claude 101', o:'Anthropic', s:'AI course'},
+  {t:'MA Plus, Design & Technology', o:'North Carolina State University', s:'2011'},
+  {t:'BFA, Computer Animation', o:'SCAD-Atlanta', s:'2009'}
+];
+
+/* render */
+document.getElementById('exp').innerHTML = EXP.map(e=>`<article class="card"><div class="ico">${I[e.i]}</div><h3>${esc(e.t)}</h3><p class="meta">${esc(e.m)}</p><p>${esc(e.d)}</p></article>`).join('') +
+  `<figure class="card photo-card"><img src="img/richard-full.png" alt="Full-length photo of Richard Walls III"><figcaption><blockquote>“I see technology not as a collection of tools, but as an evolving system of optimization and innovation.”</blockquote><cite>Showing up. Leveling up. Contributing long-term.</cite></figcaption></figure>`;
+document.getElementById('core').innerHTML = CORE.map(([i,t])=>`<div class="chip">${I[i]}<span>${esc(t)}</span></div>`).join('');
+document.getElementById('learn').innerHTML = LEARN.map(([i,t])=>`<div class="chip">${I[i]}<span>${esc(t)}</span></div>`).join('');
+
+const cats = ['All', ...new Set(PROJ.map(p=>p.cat))];
+let current = 'All';
+function renderProj(){
+  document.getElementById('filters').innerHTML = cats.map(c=>`<button type="button" aria-pressed="${c===current}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  document.getElementById('proj').innerHTML = PROJ.filter(p=>current==='All'||p.cat===current).map(p=>`
+    <article class="card proj">
+      <div class="thumb${p.pixel?' pixel':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} preview" loading="lazy">`:`<div class="tool">${I[p.icon]}</div>`}</div>
+      <p class="tag">${esc(p.tag)}</p><h3>${esc(p.t)}</h3><p class="d">${esc(p.d)}</p>
+      <div class="pbtns">${p.repo?`<a class="ob" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub Repo</a>`:''}${p.live?`<a class="ob" href="${esc(p.live)}" target="_blank" rel="noopener">${p.cat==='Games'?'Play Game':'Live Demo'}</a>`:''}${!p.repo&&!p.live?`<a class="ob" href="${esc(CONFIG.vimeo)}" target="_blank" rel="noopener">More on Vimeo</a>`:''}</div>
+    </article>`).join('');
+}
+document.getElementById('filters').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; current=b.dataset.c; renderProj(); });
+renderProj();
+
+document.getElementById('certs').innerHTML = CERTS.map(c=>`<article class="card cert"><div class="thumb"><div class="seal"><span>${esc(c.s)}</span><b>${esc(c.t)}</b><span>${esc(c.o)}</span><i></i></div></div><h3>${esc(c.t)}</h3><p>${esc(c.o)}</p></article>`).join('');
+
+/* socials & contact */
+const soc = [['mail', CONFIG.email && 'mailto:'+CONFIG.email, 'Email'], ['github', CONFIG.github, 'GitHub'], ['linkedin', CONFIG.linkedin, 'LinkedIn'], ['vimeo', CONFIG.vimeo, 'Vimeo']].filter(s=>s[1]);
+document.getElementById('socials').innerHTML = soc.map(([i,h,l])=>`<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}">${ICON[i]}</a>`).join('');
+document.getElementById('direct').innerHTML = soc.map(([i,h,l])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${ICON[i]}${l==='Email'?esc(CONFIG.email):l}</a>`).join('');
+const cv = document.getElementById('cvBtn');
+if (CONFIG.cv) { cv.href = CONFIG.cv; cv.target = '_blank'; } else cv.textContent = 'Request CV';
+
+document.getElementById('form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const note = document.getElementById('note'), em = document.getElementById('femail').value.trim(), msg = document.getElementById('fmsg').value.trim(), nm = document.getElementById('fname').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || !msg) { note.style.color='#f9a8d4'; note.textContent='Please add your email and a message.'; return; }
+  if (CONFIG.email) {
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Portfolio message from '+(nm||em))}&body=${encodeURIComponent(msg+'\n\n'+nm+'\n'+em)}`;
+    note.style.color='#a7f3d0'; note.textContent='Opening your email app to send this. If nothing opens, email ' + CONFIG.email + '.';
+  } else { note.style.color='#c4b5fd'; note.textContent='Thanks! Direct email is coming soon. For now, reach Richard on GitHub.'; }
+});
+
+/* typing role */
+const roles = ['Data Center Technician','Artist & Animator','Educator','Creative Technologist'];
+const roleEl = document.getElementById('role');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let r=0, n=roles[0].length, del=true;
+  setInterval(()=>{ const w=roles[r]; if(del){ n--; if(n<=0){ del=false; r=(r+1)%roles.length; } } else { n++; if(n>=roles[r].length+12){ del=true; } } roleEl.textContent = roles[r].slice(0, Math.max(0,Math.min(n, roles[r].length))) || ' '; }, 90);
+}
+
+/* menu + reveal */
+const navin = document.getElementById('navin'), burger = document.getElementById('burger');
+burger.addEventListener('click', ()=>{ const o = navin.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+document.getElementById('links').addEventListener('click', ()=>{ navin.classList.remove('open'); burger.setAttribute('aria-expanded', false); });
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
 </body>
 </html>
