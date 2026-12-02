@@ -7,8 +7,8 @@ Characters and story © 2016 Richard Walls.
 ## Play
 Open `index.html` in a browser (keep `audio.js` next to it for the music).
 
-- **Keyboard:** arrow keys to move, Z / Space to jump, X to run and throw horseshoes, Enter to start, M to turn music on or off
-- **Phone:** on-screen arrows, A to jump, B to run and throw
+- **Keyboard:** arrow keys to move, Z / Space to jump (press again in the air to double jump), X to run and throw horseshoes, Enter to start, M to turn music on or off
+- **Phone:** on-screen arrows, A to jump (tap again in the air to double jump), B to run and throw
 
 ## Levels
 1. **World 1, Lucksville:** collect lucky horseshoes, grab four-leaf clovers, and reach the portal.
